@@ -1,0 +1,45 @@
+from pathlib import Path
+
+html = """<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>আমার ছোট ওয়েবসাইট</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: system-ui, "Noto Sans Bengali", sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #ede9fe); color: #172554;
+    }
+    main {
+      width: min(90%, 560px); padding: 48px 32px; text-align: center;
+      background: white; border-radius: 24px;
+      box-shadow: 0 18px 50px rgba(30, 64, 175, .12);
+    }
+    h1 { margin: 0 0 14px; font-size: clamp(2rem, 6vw, 3rem); }
+    p { color: #475569; line-height: 1.7; font-size: 1.1rem; }
+    button {
+      margin-top: 18px; border: 0; border-radius: 999px; padding: 13px 25px;
+      background: #2563eb; color: white; font-size: 1rem; cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #message { min-height: 1.7em; color: #2563eb; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>স্বাগতম! 👋</h1>
+    <p>এটি আমার প্রথম ছোট ওয়েবসাইট। এখানে তোমাকে স্বাগতম।</p>
+    <button onclick="document.getElementById('message').textContent='ধন্যবাদ! 😊 তোমার ওয়েবসাইট কাজ করছে।'">
+      এখানে ক্লিক করো
+    </button>
+    <p id="message" aria-live="polite"></p>
+  </main>
+</body>
+</html>
+"""
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size} bytes)")
